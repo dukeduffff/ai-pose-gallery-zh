@@ -1,4 +1,5 @@
 import { handleProxy, type ProxyEnv } from './functions/api/proxy'
+import { handleMcp } from './gallery-mcp'
 
 export interface Env extends ProxyEnv {
   ASSETS: {
@@ -9,6 +10,10 @@ export interface Env extends ProxyEnv {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+
+    if (url.pathname === '/mcp') {
+      return handleMcp(request, env.ASSETS)
+    }
 
     // Handle /api/proxy CORS forwarding for DashScope (Qwen) & Volcengine Ark (Doubao)
     if (url.pathname === '/api/proxy') {
